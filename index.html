@@ -1328,7 +1328,7 @@ function copyList(){
     });
   });
   lines.push("================================");
-  lines.push("LISTE DE COURSES - " + monLabel());
+  lines.push("LISTE DE COURSES - " + monLabel() + "  (cases cochables si collé dans Notes)");
   lines.push("================================");
   var items = aggShoppingList(state.week);
   var groups = {};
@@ -1341,13 +1341,13 @@ function copyList(){
     if (!groups[ray]) return;
     lines.push("");
     lines.push("[" + ray.toUpperCase() + "]");
-    groups[ray].forEach(function(it){ lines.push("- " + it.label + " : " + fmtQty(it)); });
+    groups[ray].forEach(function(it){ lines.push("- [ ] " + it.label + " : " + fmtQty(it)); });
   });
   var pantry = pantryList(state.week);
   if (pantry.length){
     lines.push("");
     lines.push("[PLACARD A VERIFIER]");
-    pantry.forEach(function(st){ lines.push("- " + st); });
+    pantry.forEach(function(st){ lines.push("- [ ] " + st); });
   }
   var text = lines.join("\n");
   var done = function(){ document.querySelectorAll(".btn-copy").forEach(function(b){ b.textContent = "Fiche copiée"; }); setTimeout(function(){ document.querySelectorAll(".btn-copy").forEach(function(b){ b.textContent = b.id === "btn-copy-top" ? "Copier la fiche complète (recettes + courses)" : "Copier la fiche complète"; }); }, 1600); };
